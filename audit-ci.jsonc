@@ -22,80 +22,26 @@
         "GHSA-4h98-2769-gh6h",
         // OpenZeppelin Contracts ERC165Checker unbounded gas consumption
         "GHSA-7grf-83vw-6f5x",
-        // tough-cookie Prototype Pollution vulnerability
-        "GHSA-72xf-g2v4-qvf3",
-        // Server-Side Request Forgery in Request
-        "GHSA-p8p7-x288-28g6",
         // OpenZeppelin: Using ERC2771Context with a custom forwarder can yield address(0)
         "GHSA-g4vp-m682-qqmp",
         // OpenZeppelin Contracts base64 encoding may read from potentially dirty memory
         "GHSA-9vx6-7xxf-x967",
-        // vuln in tar, node doesnt validate tar before trying to untar. Supplied bad tar can cause DOS on client
-        // we use node only in dev, and tar is only used by web3 which we dont use client side
-        // only bad tar we could be provided is through malicious package in dev
-        "GHSA-f5x3-32g6-xq36",
-        // ws dos too many http - we only use in dev
-        "GHSA-3h5v-q93c-6h6q",
         // cookie accepts cookie name, path, and domain with out of bounds characters
         "GHSA-pxg6-pf52-xh8x",
-        // form-data uses unsafe random function in form-data for choosing boundary (Critical)
-        "GHSA-fjxv-7rqg-78g4",
         // tmp allows arbitrary temporary file / directory write via symbolic link `dir` parameter
         "GHSA-52f5-9888-hmc6",
-        // web3-core-subscriptions has a Prototype Pollution vulnerability
-        "GHSA-hhf6-3xpg-pggx",
-        // qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion
-        "GHSA-6rw7-vpxm-498p",
-        // node-tar is Vulnerable to Arbitrary File Overwrite and Symlink Poisoning via Insufficient Path Sanitization
-        "GHSA-8qq5-rm4j-mr97",
-        // Race Condition in node-tar Path Reservations via Unicode Ligature Collisions on macOS APFS
-        "GHSA-r6q2-hw4h-h46w",
         // jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch
         "GHSA-73rr-hh4g-fpgx",
         // Elliptic Uses a Cryptographic Primitive with a Risky Implementation
         "GHSA-848j-6mx2-7j84",
-        // Undici has an unbounded decompression chain in HTTP responses on Node.js Fetch API via Content-Encoding leads to resource exhaustion
-        "GHSA-g9mf-h72j-4rw9",
         // Lodash has Prototype Pollution Vulnerability in `_.unset` and `_.omit` functions
         "GHSA-xxjr-mmjv-4gpg",
-        // tar crafted-archive DoS/path traversal; only swarm-js calls tar.x, under web3-bzz, and nothing here requires web3 (protocol-kit loads web3-utils only)
-        "GHSA-34x7-hfp2-rc4v",
-        "GHSA-83g3-92jg-28cx",
-        "GHSA-qffp-2rhf-9h96",
-        "GHSA-9ppj-qmqm-q256",
-        // uuid v3/v5/v6 out-of-range buffer writes; every caller here (hardhat analytics, request, web3-eth-accounts) only uses v4()
-        "GHSA-w5hq-g745-h8pq",
-        // form-data CRLF via field names; eth-gas-reporter never sets then-request's form option, and request's copy is in unloaded web3
+        // form-data CRLF via field names; eth-gas-reporter never sets then-request's form option
         "GHSA-hmw2-7cc7-3qxx",
-        // tar crafted-archive DoS/path traversal; only swarm-js calls tar.x, under web3-bzz, and nothing here requires web3 (protocol-kit loads web3-utils only)
-        "GHSA-vmf3-w455-68vh",
-        // ws DoS and memory disclosure; sockets open only in hardhat node (never run here), ethers WebSocketProvider (never built), unloaded web3 eth-lib
+        // ws DoS and memory disclosure; sockets open only in hardhat node (never run here) and ethers WebSocketProvider (never built)
         "GHSA-96hv-2xvq-fx4p",
-        // tar crafted-archive DoS/path traversal; only swarm-js calls tar.x, under web3-bzz, and nothing here requires web3 (protocol-kit loads web3-utils only)
-        "GHSA-w8wr-v893-vjvp",
-        "GHSA-23hp-3jrh-7fpw",
-        "GHSA-8x88-c5mf-7j5w",
-        "GHSA-gvwx-54wh-qm9j",
-        "GHSA-r292-9mhp-454m",
-        // decode-uri-component decoding DoS; only xhr-request's query-string uses it, under web3's swarm/accounts modules, never loaded here
-        "GHSA-vcc3-ghjq-m6fr",
-        "GHSA-qr28-fpjm-wq7f",
-        // ws DoS and memory disclosure; sockets open only in hardhat node (never run here), ethers WebSocketProvider (never built), unloaded web3 eth-lib
+        // ws DoS and memory disclosure; sockets open only in hardhat node (never run here) and ethers WebSocketProvider (never built)
         "GHSA-37g9-w4hg-h9qr",
-        // tar crafted-archive DoS/path traversal; only swarm-js calls tar.x, under web3-bzz, and nothing here requires web3 (protocol-kit loads web3-utils only)
-        "GHSA-mhqm-9wj8-w7r4",
-        "GHSA-hqgx-p3r3-2cfg",
-        "GHSA-gvrf-jx37-rjv5",
-        "GHSA-wpwg-r92p-fjjh",
-        "GHSA-qv2w-fc3h-pm27",
-        "GHSA-mpg7-vg3p-wc3m",
-        "GHSA-ffhw-4r4q-5cwv",
-        "GHSA-7c32-79xj-j3jp",
-        "GHSA-xm6h-2993-3ch9",
-        "GHSA-9hmx-4f52-v64x",
-        "GHSA-5qxq-cgm8-6j7r",
-        "GHSA-343g-5v7x-x325",
-        "GHSA-9239-v992-p74f",
         // minimatch pattern ReDoS; patterns are only this repo's own (mocha specs, patch-package's patch dir), never outside input
         "GHSA-3ppc-4f35-3m26",
         "GHSA-7r86-cg39-jmmj",
@@ -105,56 +51,20 @@
         "GHSA-qj8w-gfj5-8c6v",
         // tmp prefix/postfix path traversal; every caller (patch-package, solc) passes fixed options, never outside input
         "GHSA-ph9p-34f9-6g65",
-        // adm-zip crafted-zip DoS/extraction flaws; only hardhat unzips, on Windows, a keccak-checked solc build from binaries.soliditylang.org
-        "GHSA-7q85-xj36-vmfc",
-        "GHSA-rcw4-f5rp-g42v",
-        "GHSA-j5f4-cc29-5x44",
-        "GHSA-p634-w6r4-rjp2",
-        "GHSA-c6fg-446q-cg94",
-        "GHSA-8238-w5pm-2374",
         // serialize-javascript injection/DoS on crafted input; only mocha --parallel serializes its own options, and this repo never runs --parallel
         "GHSA-m5mm-p8h7-m29v",
-        // glob absolute ignore bypass when root has braces; that ignore code is not in the installed glob 5, 7 or 8
+        // glob absolute ignore bypass when root has braces; mocha's glob 10 call passes no ignore, and glob 5, 7 and 8 lack that ignore code
         "GHSA-c6wh-w8c3-cv3g",
-        // adm-zip crafted-zip DoS/extraction flaws; only hardhat unzips, on Windows, a keccak-checked solc build from binaries.soliditylang.org
-        "GHSA-xcpc-8h2w-3j85",
-        // ws DoS and memory disclosure; sockets open only in hardhat node (never run here), ethers WebSocketProvider (never built), unloaded web3 eth-lib
+        // ws DoS and memory disclosure; sockets open only in hardhat node (never run here) and ethers WebSocketProvider (never built)
         "GHSA-58qx-3vcg-4xpx",
-        // body-parser request-body DoS; only express in servify (eth-lib under web3's swarm module) uses it, and nothing here loads web3
-        "GHSA-v422-hmwv-36x6",
-        "GHSA-27r3-jxmh-p828",
-        // path-to-regexp route ReDoS; only express in servify (eth-lib under web3's swarm module) uses it, and nothing here loads web3
-        "GHSA-37ch-88jc-xwx2",
-        // lodash/lodash-es _.template imports-key injection; nothing here calls template (yarn-audit-fix uses only keyBy and reduce)
+        // lodash/lodash-es _.template imports-key injection; nothing here calls template (yarn-audit-fix, typechain, eth-gas-reporter, async)
         "GHSA-r5fr-rjxr-66jc",
-        // undici duplicate Content-Length from array headers; hardhat and hardhat-etherscan pass headers as plain objects
-        "GHSA-2mjp-6q6p-2qxm",
-        // undici WebSocket client DoS; hardhat and hardhat-etherscan use only undici request/Pool/Agent, never its WebSocket
-        "GHSA-vrm6-8vpv-qv8q",
-        "GHSA-v9p9-hfj2-hcw8",
-        // undici CRLF via upgrade option; hardhat and hardhat-etherscan never pass an upgrade option
-        "GHSA-4992-7rv2-5pvq",
-        // undici cookie parse/serialize flaws; nothing here calls undici's getSetCookies, setCookie or parseSetCookie
-        "GHSA-p88m-4jfj-68fv",
-        "GHSA-g8m3-5g58-fq7m",
-        // undici retry-interceptor body framing; nothing here uses undici's RetryHandler or interceptors.retry
-        "GHSA-8xcm-r25x-g524",
-        // undici CRLF via blob-like body type; hardhat and hardhat-etherscan send only string bodies
-        "GHSA-m8rv-5g2x-5cg5",
-        // undici cookie parse/serialize flaws; nothing here calls undici's getSetCookies, setCookie or parseSetCookie
-        "GHSA-v3r7-h72x-cjcm",
-        // undici retry-interceptor body framing; nothing here uses undici's RetryHandler or interceptors.retry
-        "GHSA-r53p-7pc4-xj5r",
-        // undici Agent drops function-valued tls options; nothing here passes a tls option to an undici Agent
-        "GHSA-2m5v-pch6-74hx",
-        // undici WebSocket client DoS; hardhat and hardhat-etherscan use only undici request/Pool/Agent, never its WebSocket
-        "GHSA-9fm3-97px-rjf6",
-        "GHSA-vxpw-j846-p89q",
-        // minimatch 9.0.5 globparts/escape flaws; its only users, the @types/minimatch stub and upgrades-core CLI, are never loaded here
+        // minimatch 9 globparts DoS and escape() mismatch; patterns are only this repo's own test globs, and nothing here calls escape()
         "GHSA-g3hv-75wg-m249",
         "GHSA-c859-jr93-m5j4",
-        // @fastify/busboy multipart parsing flaws; only undici fetch formData() parses multipart, and hardhat/hardhat-etherscan use only undici request()
-        "GHSA-x8mw-p69m-v3mx",
-        "GHSA-gxm5-99cw-xjw9"
+        // bn.js maskn(0) infinite loop; nothing here calls BigNumber.mask(0), and elliptic's Montgomery shifts are never 0. web3-utils pins 4.11.6
+        "GHSA-378v-28hj-76wf",
+        // glob AbortSignal bypass; mocha's spec lookup passes no signal. Fix needs glob 13, hardhat's mocha 11 pins ^10
+        "GHSA-3g3m-2fjr-6pw4"
     ]
   }
