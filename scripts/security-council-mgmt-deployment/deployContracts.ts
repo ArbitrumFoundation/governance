@@ -19,13 +19,19 @@ import {
 import { GnosisSafeL2__factory } from "../../types/ethers-contracts/factories/GnosisSafeL2__factory";
 import { JsonRpcProvider } from "@ethersproject/providers";
 import { getL2Network } from "@arbitrum/sdk";
-import { BigNumber, Wallet, constants, ethers } from "ethers";
+import { BigNumber, Wallet, constants } from "ethers";
 import { DeploymentConfig, ChainConfig, SecurityCouncilManagementDeploymentResult, GovernedChainConfig } from "./types";
 import { randomNonce } from "./utils";
-import { SafeFactory, EthersAdapter } from '@safe-global/protocol-kit'
+import Safe from '@safe-global/protocol-kit'
 
 function getSigner(chain: ChainConfig): Wallet {
   return new Wallet(chain.privateKey, new JsonRpcProvider(chain.rpcUrl));
+}
+
+// wait for a transaction sent by the Safe SDK, and fail if it reverted
+async function waitForSafeTx(hash: string, signer: Wallet) {
+  const receipt = await signer.provider.waitForTransaction(hash);
+  if (receipt.status !== 1) throw new Error(`Safe transaction ${hash} reverted`);
 }
 
 // deploy gnosis safe with a module and set of owners
@@ -34,30 +40,40 @@ async function deployGnosisSafe(
   threshold: number,
   module: string,
   nonce: number,
-  signer: Wallet
+  chain: ChainConfig
 ) {
-  const ethAdapter = new EthersAdapter({ ethers, signerOrProvider: signer })
-  const safeFactory = await SafeFactory.create({ ethAdapter })
+  const signer = getSigner(chain);
 
-  const safeSdk = await safeFactory.deploySafe({ 
-    safeAccountConfig: {
-      owners: [...owners, signer.address],
-      threshold: 1
-    }, 
-    saltNonce: nonce.toString() 
-  });
-
-  let addDeployerAsModuleTx = await safeSdk.createTransaction({
-    safeTransactionData: {
-      to: await safeSdk.getAddress(),
-      value: "0",
-      data: (await safeSdk.createEnableModuleTx(signer.address)).data.data,
+  // the security councils are Safe 1.3.0 (protocol-kit's default before v4)
+  const predictedSafeSdk = await Safe.init({
+    provider: chain.rpcUrl,
+    signer: chain.privateKey,
+    predictedSafe: {
+      safeAccountConfig: {
+        owners: [...owners, signer.address],
+        threshold: 1
+      },
+      safeDeploymentConfig: {
+        saltNonce: nonce.toString(),
+        safeVersion: '1.3.0'
+      }
     }
   });
+
+  const deploymentTx = await predictedSafeSdk.createSafeDeploymentTransaction();
+  await (await signer.sendTransaction({
+    to: deploymentTx.to,
+    value: deploymentTx.value,
+    data: deploymentTx.data
+  })).wait();
+
+  const safeSdk = await predictedSafeSdk.connect({ safeAddress: await predictedSafeSdk.getAddress() });
+
+  let addDeployerAsModuleTx = await safeSdk.createEnableModuleTx(signer.address);
   addDeployerAsModuleTx = await safeSdk.signTransaction(addDeployerAsModuleTx);
 
   const addDeployerAsModuleTxResult = await safeSdk.executeTransaction(addDeployerAsModuleTx);
-  await addDeployerAsModuleTxResult.transactionResponse?.wait();
+  await waitForSafeTx(addDeployerAsModuleTxResult.hash, signer);
 
   // make sure the deployer is a module
   if (!await safeSdk.isModuleEnabled(signer.address)) {
@@ -65,17 +81,11 @@ async function deployGnosisSafe(
   }
 
   // remove the deployer as an owner and set threshold 
-  let removeDeployerAsOwnerTx = await safeSdk.createTransaction({
-    safeTransactionData: {
-      to: await safeSdk.getAddress(),
-      value: "0",
-      data: (await safeSdk.createRemoveOwnerTx({ ownerAddress: signer.address, threshold })).data.data,
-    }
-  });
+  let removeDeployerAsOwnerTx = await safeSdk.createRemoveOwnerTx({ ownerAddress: signer.address, threshold });
   removeDeployerAsOwnerTx = await safeSdk.signTransaction(removeDeployerAsOwnerTx);
 
   const removeDeployerAsOwnerTxResult = await safeSdk.executeTransaction(removeDeployerAsOwnerTx);
-  await removeDeployerAsOwnerTxResult.transactionResponse?.wait();
+  await waitForSafeTx(removeDeployerAsOwnerTxResult.hash, signer);
 
   // make sure the deployer is not an owner
   if (await safeSdk.isOwner(signer.address)) {
@@ -186,12 +196,10 @@ export async function deployContracts(config: DeploymentConfig): Promise<Securit
     config.nonEmergencySignerThreshold,
     config.l2Executor,
     randomNonce(),
-    govChainSigner
+    config.govChain
   );
 
   for (const chain of allChains) {
-    const signer = getSigner(chain);
-
     let executor;
     switch (chain.chainID) {
       case config.hostChain.chainID:
@@ -210,7 +218,7 @@ export async function deployContracts(config: DeploymentConfig): Promise<Securit
       config.emergencySignerThreshold,
       executor,
       randomNonce(),
-      signer
+      chain
     );
 
     emergencyGnosisSafes[chain.chainID] = safe;

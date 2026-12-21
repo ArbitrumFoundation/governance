@@ -22,45 +22,37 @@
         "GHSA-4h98-2769-gh6h",
         // OpenZeppelin Contracts ERC165Checker unbounded gas consumption
         "GHSA-7grf-83vw-6f5x",
-        // tough-cookie Prototype Pollution vulnerability
-        "GHSA-72xf-g2v4-qvf3",
-        // Server-Side Request Forgery in Request
-        "GHSA-p8p7-x288-28g6",
         // OpenZeppelin: Using ERC2771Context with a custom forwarder can yield address(0)
         "GHSA-g4vp-m682-qqmp",
         // OpenZeppelin Contracts base64 encoding may read from potentially dirty memory
         "GHSA-9vx6-7xxf-x967",
-        // vuln in tar, node doesnt validate tar before trying to untar. Supplied bad tar can cause DOS on client
-        // we use node only in dev, and tar is only used by web3 which we dont use client side
-        // only bad tar we could be provided is through malicious package in dev
-        "GHSA-f5x3-32g6-xq36",
-        // ws dos too many http - we only use in dev
-        "GHSA-3h5v-q93c-6h6q",
         // cookie accepts cookie name, path, and domain with out of bounds characters
         "GHSA-pxg6-pf52-xh8x",
-        // form-data uses unsafe random function in form-data for choosing boundary (Critical)
-        "GHSA-fjxv-7rqg-78g4",
         // tmp allows arbitrary temporary file / directory write via symbolic link `dir` parameter
         "GHSA-52f5-9888-hmc6",
-        // web3-core-subscriptions has a Prototype Pollution vulnerability
-        "GHSA-hhf6-3xpg-pggx",
-        // js-yaml has prototype pollution in merge (<<)
-        "GHSA-mh29-5h37-fv8m",
-        // body-parser is vulnerable to denial of service when url encoding is used
-        "GHSA-wqch-xfxh-vrr4",
-        // qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion
-        "GHSA-6rw7-vpxm-498p",
-        // node-tar is Vulnerable to Arbitrary File Overwrite and Symlink Poisoning via Insufficient Path Sanitization
-        "GHSA-8qq5-rm4j-mr97",
-        // Race Condition in node-tar Path Reservations via Unicode Ligature Collisions on macOS APFS
-        "GHSA-r6q2-hw4h-h46w",
         // jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch
         "GHSA-73rr-hh4g-fpgx",
         // Elliptic Uses a Cryptographic Primitive with a Risky Implementation
         "GHSA-848j-6mx2-7j84",
-        // Undici has an unbounded decompression chain in HTTP responses on Node.js Fetch API via Content-Encoding leads to resource exhaustion
-        "GHSA-g9mf-h72j-4rw9",
-        // Lodash has Prototype Pollution Vulnerability in `_.unset` and `_.omit` functions
-        "GHSA-xxjr-mmjv-4gpg"
+        // ws DoS and memory disclosure; sockets open only in hardhat node (never run here) and ethers WebSocketProvider (never built)
+        "GHSA-96hv-2xvq-fx4p",
+        // ws DoS and memory disclosure; sockets open only in hardhat node (never run here) and ethers WebSocketProvider (never built)
+        "GHSA-37g9-w4hg-h9qr",
+        // serialize-javascript injection/DoS on crafted input; only mocha --parallel serializes its own options, and this repo never runs --parallel
+        "GHSA-5c6j-r48x-rmvq",
+        "GHSA-qj8w-gfj5-8c6v",
+        // tmp prefix/postfix path traversal; every caller (patch-package, solc) passes fixed options, never outside input
+        "GHSA-ph9p-34f9-6g65",
+        // serialize-javascript injection/DoS on crafted input; only mocha --parallel serializes its own options, and this repo never runs --parallel
+        "GHSA-m5mm-p8h7-m29v",
+        // glob absolute-ignore bypass when root has braces; mocha's glob 10 passes no ignore, typechain's glob 7 only a relative node_modules/**
+        "GHSA-c6wh-w8c3-cv3g",
+        // ws DoS and memory disclosure; sockets open only in hardhat node (never run here) and ethers WebSocketProvider (never built)
+        "GHSA-58qx-3vcg-4xpx",
+        // minimatch 9 globparts DoS and escape() mismatch; patterns are only this repo's own test globs, and nothing here calls escape()
+        "GHSA-g3hv-75wg-m249",
+        "GHSA-c859-jr93-m5j4",
+        // glob AbortSignal bypass; mocha's spec lookup passes no signal. Fix needs glob 13, hardhat's mocha 11 pins ^10
+        "GHSA-3g3m-2fjr-6pw4"
     ]
   }
