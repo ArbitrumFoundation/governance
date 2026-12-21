@@ -67,13 +67,10 @@
     "dotenv": "^16.0.3",
     "ethers": "^5.7.2",
     "hardhat": "^2.30.0",
-    "hardhat-gas-reporter": "^1.0.9",
     "http-server": "^14.1.1",
-    "solidity-coverage": "^0.8.5",
     "ts-node": "^10.9.1",
     "typechain": "^8.1.0",
-    "typescript": "^5.9.3",
-    "yarn-audit-fix": "^10.1.1"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "@arbitrum/nitro-contracts": "3.1.1",

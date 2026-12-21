@@ -34,18 +34,10 @@
         "GHSA-73rr-hh4g-fpgx",
         // Elliptic Uses a Cryptographic Primitive with a Risky Implementation
         "GHSA-848j-6mx2-7j84",
-        // Lodash has Prototype Pollution Vulnerability in `_.unset` and `_.omit` functions
-        "GHSA-xxjr-mmjv-4gpg",
-        // form-data CRLF via field names; eth-gas-reporter never sets then-request's form option
-        "GHSA-hmw2-7cc7-3qxx",
         // ws DoS and memory disclosure; sockets open only in hardhat node (never run here) and ethers WebSocketProvider (never built)
         "GHSA-96hv-2xvq-fx4p",
         // ws DoS and memory disclosure; sockets open only in hardhat node (never run here) and ethers WebSocketProvider (never built)
         "GHSA-37g9-w4hg-h9qr",
-        // minimatch pattern ReDoS; patterns are only this repo's own (mocha specs, patch-package's patch dir), never outside input
-        "GHSA-3ppc-4f35-3m26",
-        "GHSA-7r86-cg39-jmmj",
-        "GHSA-23c5-xmqv-rm74",
         // serialize-javascript injection/DoS on crafted input; only mocha --parallel serializes its own options, and this repo never runs --parallel
         "GHSA-5c6j-r48x-rmvq",
         "GHSA-qj8w-gfj5-8c6v",
@@ -53,17 +45,13 @@
         "GHSA-ph9p-34f9-6g65",
         // serialize-javascript injection/DoS on crafted input; only mocha --parallel serializes its own options, and this repo never runs --parallel
         "GHSA-m5mm-p8h7-m29v",
-        // glob absolute ignore bypass when root has braces; mocha's glob 10 call passes no ignore, and glob 5, 7 and 8 lack that ignore code
+        // glob absolute-ignore bypass when root has braces; mocha's glob 10 passes no ignore, typechain's glob 7 only a relative node_modules/**
         "GHSA-c6wh-w8c3-cv3g",
         // ws DoS and memory disclosure; sockets open only in hardhat node (never run here) and ethers WebSocketProvider (never built)
         "GHSA-58qx-3vcg-4xpx",
-        // lodash/lodash-es _.template imports-key injection; nothing here calls template (yarn-audit-fix, typechain, eth-gas-reporter, async)
-        "GHSA-r5fr-rjxr-66jc",
         // minimatch 9 globparts DoS and escape() mismatch; patterns are only this repo's own test globs, and nothing here calls escape()
         "GHSA-g3hv-75wg-m249",
         "GHSA-c859-jr93-m5j4",
-        // bn.js maskn(0) infinite loop; nothing here calls BigNumber.mask(0), and elliptic's Montgomery shifts are never 0. web3-utils pins 4.11.6
-        "GHSA-378v-28hj-76wf",
         // glob AbortSignal bypass; mocha's spec lookup passes no signal. Fix needs glob 13, hardhat's mocha 11 pins ^10
         "GHSA-3g3m-2fjr-6pw4"
     ]

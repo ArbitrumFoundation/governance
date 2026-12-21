@@ -3,8 +3,6 @@ import "@nomicfoundation/hardhat-chai-matchers";
 import "@nomiclabs/hardhat-ethers";
 import "@nomicfoundation/hardhat-verify";
 import "@typechain/hardhat";
-import "hardhat-gas-reporter";
-import "solidity-coverage";
 import "@nomicfoundation/hardhat-foundry";
 import dotenv from "dotenv";
 dotenv.config();
@@ -40,11 +38,6 @@ const config: HardhatUserConfig = {
     sources: "./src",
     tests: "./test-ts",
     cache: "./cache_hardhat",
-  },
-  // hardhat-toolbox's defaults
-  gasReporter: {
-    enabled: process.env.REPORT_GAS ? true : false,
-    currency: "USD",
   },
 };
 
